@@ -1,0 +1,26 @@
+# Render.com — single-container Caddy config.
+#
+# Binds to $PORT (set by Render, default 10000).
+# Proxies /api/* to the core API running on localhost:8080.
+# Serves the SPA static files for everything else with index.html fallback.
+
+:{$PORT:10000} {
+    root * /www
+
+    # WebSocket and HTTP API — forward to the Rust core
+    handle /api/* {
+        reverse_proxy localhost:8080
+    }
+
+    # SPA — serve built assets; unknown paths fall back to index.html
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+
+    # Keep logs tidy on Render
+    log {
+        output stdout
+        format console
+    }
+}
