@@ -48,7 +48,7 @@ async-trait = "0.1"
 bytes = "1"
 http = "1"
 thiserror = "2"
-toml = "0.9"
+toml = "1.1"
 # Test tooling, referenced as dev-dependencies only (`insta.workspace = true`).
 # insta: snapshot tests (YAML, with redactions for ids and dates); proptest: property tests.
 insta = { version = "1", features = ["yaml", "redactions"] }
