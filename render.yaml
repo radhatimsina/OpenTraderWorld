@@ -19,8 +19,7 @@ services:
   - type: web
     name: opentraderworld
     runtime: docker
-    dockerfilePath: ./render/Dockerfile
-    dockerContext: .    # repo root — both core/ and frontend/ are needed
+    dockerContext: .    # repo root — Dockerfile lives here; core/ and frontend/ are needed
     plan: standard      # Rust + Node builds need at least 2 GB RAM
     # Persistent volume for uploaded files and core data.
     # Remove the disk block if you don't need file uploads (saves $1/GB/mo).
